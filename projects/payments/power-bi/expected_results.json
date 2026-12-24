@@ -1,0 +1,150 @@
+{
+  "id": "payments",
+  "title": "Payment Operations & QA Analytics",
+  "subtitle": "Find reliability bottlenecks and reconciliation exceptions in a fictional payments dataset.",
+  "domain": "Financial services / operational analytics",
+  "tools": [
+    "SQL",
+    "SQLite",
+    "Python",
+    "CSV",
+    "Data quality"
+  ],
+  "source": "Synthetic teaching dataset: 4,800 simulated payment attempts, 1 January to 30 June 2026; deterministic seed 20261224. No customer or employer records.",
+  "question": "Which channels and months show higher payment failure and response-time breaches, and what should a QA team investigate?",
+  "metrics": [
+    {
+      "label": "Payment attempts",
+      "value": "4,800",
+      "detail": "Unique attempts; pending counted separately."
+    },
+    {
+      "label": "Successful attempts",
+      "value": "93.46%",
+      "detail": "4,486 of 4,800 attempts"
+    },
+    {
+      "label": "Failure rate",
+      "value": "4.85%",
+      "detail": "233 failed; denominator is all attempts"
+    },
+    {
+      "label": "Over 2-second threshold",
+      "value": "3.67%",
+      "detail": "176 response times above 2,000 ms"
+    },
+    {
+      "label": "Ledger mismatches",
+      "value": "17",
+      "detail": "0.38% of successful attempts"
+    }
+  ],
+  "charts": [
+    {
+      "title": "Failure rate by channel",
+      "unit": "%",
+      "labels": [
+        "API",
+        "Mobile",
+        "Web",
+        "Branch"
+      ],
+      "values": [
+        9.73,
+        4.57,
+        3.77,
+        1.21
+      ],
+      "type": "bar"
+    },
+    {
+      "title": "Monthly failure rate",
+      "unit": "%",
+      "labels": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06"
+      ],
+      "values": [
+        3.83,
+        4.48,
+        4.25,
+        4.27,
+        7.46,
+        5.04
+      ],
+      "type": "line"
+    },
+    {
+      "title": "API response-time breaches: May vs other months",
+      "unit": "%",
+      "labels": [
+        "May",
+        "Other months"
+      ],
+      "values": [
+        82.58,
+        3.61
+      ],
+      "type": "bar"
+    },
+    {
+      "title": "Failure reasons",
+      "unit": "attempts",
+      "labels": [
+        "Validation rejected",
+        "Insufficient funds",
+        "Timeout",
+        "Service unavailable"
+      ],
+      "values": [
+        78,
+        67,
+        63,
+        25
+      ],
+      "type": "bar"
+    }
+  ],
+  "findings": [
+    "API has the highest aggregate failure rate: 9.73% (83/853 attempts).",
+    "API failure rate in May is 21.21% (28/132) versus 7.63% (55/721) outside May. API response-time breaches are 82.58% vs 3.61%. The deterioration was injected into the simulated dataset.",
+    "Timeouts represent 27.04% of failures (63/233); there are also 17 reconciliation exceptions among successful attempts."
+  ],
+  "recommendations": [
+    "Prioritise a controlled API timeout and retry/idempotency regression suite in a test environment; monitor rates by channel and period.",
+    "Establish a response-time alert based on an agreed service-level target; the 2-second threshold here is illustrative.",
+    "Investigate simulated reconciliation mismatches separately from payment failures; check that successful transactions have matching ledger entries."
+  ],
+  "method": [
+    "Generate a deterministic, non-confidential CSV containing one row per payment attempt.",
+    "Load CSV to SQLite with unique ID, status, reason and reconciliation constraints.",
+    "Use GROUP BY and conditional aggregation to derive KPIs, channel rates, monthly trends and failure counts.",
+    "Compare the simulated May API degradation with other months, including denominators; validate row counts and KPI reconciliations via automated tests."
+  ],
+  "files": [
+    {
+      "label": "Read project methodology",
+      "path": "README.md"
+    },
+    {
+      "label": "Download synthetic CSV dataset",
+      "path": "payment_attempts.csv"
+    },
+    {
+      "label": "Download reproducible SQL/Python script",
+      "path": "analysis.py"
+    },
+    {
+      "label": "Download Colab notebook",
+      "path": "payment_operations.ipynb"
+    },
+    {
+      "label": "Download automated tests",
+      "path": "test_analysis.py"
+    }
+  ]
+}

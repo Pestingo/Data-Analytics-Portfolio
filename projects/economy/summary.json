@@ -1,0 +1,165 @@
+{
+  "id": "economy",
+  "title": "South Africa: Economy in Focus",
+  "subtitle": "Macroeconomic trends, 2015–2025",
+  "domain": "Economic data",
+  "tools": [
+    "Python",
+    "World Bank API",
+    "CSV",
+    "Data visualization"
+  ],
+  "source": "Real World Bank World Development Indicators; GDP: national accounts/OECD/World Bank; CPI: IMF International Financial Statistics; unemployment: ILOEST. CC BY 4.0. Annual observations from an archived API extract (24 Dec 2026); values are subject to revision.",
+  "question": "How did South Africa's real GDP growth, consumer inflation and unemployment evolve between 2015 and 2025?",
+  "metrics": [
+    {
+      "label": "2025 GDP growth",
+      "value": "0.95%",
+      "detail": "Real annual rate; 0.46% in 2024"
+    },
+    {
+      "label": "2025 inflation",
+      "value": "3.21%",
+      "detail": "Annual CPI inflation; -3.83 pp from the 2022 peak"
+    },
+    {
+      "label": "2025 unemployment",
+      "value": "32.39%",
+      "detail": "Modeled ILO estimate; +7.24 pp since 2015"
+    }
+  ],
+  "charts": [
+    {
+      "title": "Real GDP growth (annual %)",
+      "unit": "%",
+      "labels": [
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "values": [
+        1.3219,
+        0.6646,
+        1.1579,
+        1.5568,
+        0.0613,
+        -6.783,
+        4.5331,
+        2.1949,
+        0.604,
+        0.4587,
+        0.9461
+      ],
+      "type": "line"
+    },
+    {
+      "title": "Consumer price inflation (annual %)",
+      "unit": "%",
+      "labels": [
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "values": [
+        4.5187,
+        6.6029,
+        5.1862,
+        4.5099,
+        4.1029,
+        3.2324,
+        4.6187,
+        7.0399,
+        6.0752,
+        4.3612,
+        3.2055
+      ],
+      "type": "line"
+    },
+    {
+      "title": "Unemployment (modeled ILO estimate)",
+      "unit": "%",
+      "labels": [
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "values": [
+        25.149,
+        26.536,
+        27.035,
+        26.906,
+        28.468,
+        29.217,
+        34.007,
+        33.268,
+        32.098,
+        32.279,
+        32.391
+      ],
+      "type": "line"
+    }
+  ],
+  "findings": [
+    "Real GDP growth reached its period low of -6.78% in 2020, followed by 4.53% in 2021; growth in 2025 was 0.95%.",
+    "Annual consumer inflation peaked at 7.04% in 2022 and eased to 3.21% by 2025. A decline in inflation indicates slower price increases, not necessarily falling prices.",
+    "The modeled unemployment rate was 25.15% in 2015, reached 34.01% in 2021, and was 32.39% in 2025, a +7.24 pp change over the full period."
+  ],
+  "recommendations": [
+    "Track all three indicators together; no single series measures overall economic wellbeing.",
+    "For a deeper labour-market analysis, compare age, province and sex disaggregations from Statistics South Africa. Do not substitute the ILO modeled estimate for the official quarterly survey rate.",
+    "Refresh the extract when WDI releases revisions and compare vintages before interpreting year-to-year changes."
+  ],
+  "method": [
+    "Extract three indicator series from the World Bank API for South Africa (ZAF), 2015–2025 inclusive.",
+    "Preserve original JSON snapshots; validate indicator and country codes, year coverage, uniqueness and finite values.",
+    "Join the three indicators by year into a tidy CSV; compute latest values, peaks, troughs and percentage-point changes.",
+    "Review descriptive trends in separate annual-percent charts; no causal conclusions or forecasts are made.",
+    "Coverage: 11 annual rows, 33 observations, no missing values. December 2026 extract; API lastupdated metadata: gdp 2026-12-16, inflation 2026-12-16, unemployment 2026-12-16."
+  ],
+  "files": [
+    {
+      "label": "Complete source and data (ZIP)",
+      "path": "economy-project.zip"
+    },
+    {
+      "label": "Clean dataset (CSV)",
+      "path": "south_africa_indicators.csv"
+    },
+    {
+      "label": "Reproducible Python analysis",
+      "path": "analysis.py"
+    },
+    {
+      "label": "Sources, definitions and methodology",
+      "path": "README.md"
+    },
+    {
+      "label": "Runnable analysis notebook",
+      "path": "analysis.ipynb"
+    }
+  ]
+}

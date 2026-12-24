@@ -1,0 +1,25 @@
+// Create each measure separately. Table: Payments
+
+Payment Attempts = COUNTROWS(Payments)
+
+Successful Attempts = CALCULATE([Payment Attempts], KEEPFILTERS(Payments[Status] = "Successful"))
+
+Failed Attempts = CALCULATE([Payment Attempts], KEEPFILTERS(Payments[Status] = "Failed"))
+
+Pending Attempts = CALCULATE([Payment Attempts], KEEPFILTERS(Payments[Status] = "Pending"))
+
+Success Rate = DIVIDE(COALESCE([Successful Attempts], 0), [Payment Attempts])
+
+Failure Rate = DIVIDE(COALESCE([Failed Attempts], 0), [Payment Attempts])
+
+Latency Breaches = CALCULATE([Payment Attempts], KEEPFILTERS(Payments[Response ms] > 2000))
+
+Latency Breach Rate = DIVIDE(COALESCE([Latency Breaches], 0), [Payment Attempts])
+
+Ledger Mismatches = COALESCE(CALCULATE([Payment Attempts], KEEPFILTERS(Payments[Status] = "Successful"), KEEPFILTERS(Payments[Ledger Check] = "Mismatch")), 0)
+
+Ledger Mismatch Rate = DIVIDE([Ledger Mismatches], [Successful Attempts])
+
+Mean Response ms = AVERAGE(Payments[Response ms])
+
+Attempt Value ZAR = DIVIDE(SUM(Payments[Amount ZAR Cents]), 100)

@@ -1,0 +1,159 @@
+{
+  "id": "retail",
+  "title": "Retail Sales & Profitability",
+  "subtitle": "Revenue quality, seasonal demand and discount trade-offs",
+  "domain": "Retail & commercial analytics",
+  "tools": [
+    "Python",
+    "CSV",
+    "Exploratory data analysis",
+    "KPI reporting"
+  ],
+  "source": "Deterministic synthetic South African retail data: 1,550 transaction lines, Jan–Dec 2025. All stores, products and results are fictional.",
+  "question": "Which months, categories and discount bands contribute the most sales and gross profit, and where is margin under pressure?",
+  "metrics": [
+    {
+      "label": "Net sales",
+      "value": "R1,131,190",
+      "detail": "After line-level discounts; before VAT"
+    },
+    {
+      "label": "Gross profit",
+      "value": "R497,725",
+      "detail": "Net sales less product cost"
+    },
+    {
+      "label": "Gross margin",
+      "value": "44.0%",
+      "detail": "Gross profit ÷ net sales"
+    },
+    {
+      "label": "Units sold",
+      "value": "2,526",
+      "detail": "Across 1,550 transaction lines"
+    }
+  ],
+  "charts": [
+    {
+      "title": "Monthly net sales",
+      "unit": "ZAR",
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "values": [
+        79134.9,
+        68222.5,
+        79084.2,
+        67864.4,
+        95561.7,
+        80478.5,
+        92314.9,
+        93675.0,
+        90990.2,
+        87794.1,
+        161738.3,
+        134331.3
+      ],
+      "type": "line"
+    },
+    {
+      "title": "Gross profit by category",
+      "unit": "ZAR",
+      "labels": [
+        "Home & living",
+        "Electronics",
+        "Apparel",
+        "Personal care"
+      ],
+      "values": [
+        120360.5,
+        128042.1,
+        184688.5,
+        64633.9
+      ],
+      "type": "bar"
+    },
+    {
+      "title": "Gross margin by discount band",
+      "unit": "%",
+      "labels": [
+        "0%",
+        "10%",
+        "20%",
+        "30%"
+      ],
+      "values": [
+        49.45,
+        43.37,
+        35.39,
+        28.05
+      ],
+      "type": "bar"
+    },
+    {
+      "title": "Net sales by province",
+      "unit": "ZAR",
+      "labels": [
+        "Gauteng",
+        "Western Cape",
+        "KwaZulu-Natal",
+        "Eastern Cape"
+      ],
+      "values": [
+        502524.5,
+        249891.9,
+        226867.2,
+        151906.4
+      ],
+      "type": "bar"
+    }
+  ],
+  "findings": [
+    "Nov led net sales at R161,738; the simulated line volume was explicitly higher near year-end.",
+    "Apparel delivered the largest gross profit (R184,688), while Electronics had the lowest category margin (33.5%).",
+    "The 30% discount band earned 28.1% gross margin versus 49.4% without discounts, a 21.4 percentage-point difference. This is descriptive, not a causal promotion effect.",
+    "Gauteng contributed 44.4% of simulated net sales."
+  ],
+  "recommendations": [
+    "Run a weekly category-level profit and margin review rather than judging promotions on revenue alone.",
+    "Investigate the low-margin electronics assortment and test discount guardrails against specific unit economics.",
+    "Plan stock and staffing around the year-end simulation peaks, then validate with real historical data before using the pattern to forecast.",
+    "Use a controlled promotion test with a comparison group to estimate incremental demand, contribution margin and any cannibalisation."
+  ],
+  "method": [
+    "Generate fictional 2025 line-level transactions using a documented random seed and explicit seasonal assumptions.",
+    "Validate unique line IDs, dates, units, discount bands and integer-cent financial identities.",
+    "Aggregate net sales and gross profit by month, category, province and discount band; compute weighted margins.",
+    "Reconcile all grouped totals to the dataset total. Interpret associations, not causal promotion effects.",
+    "Values exclude VAT, overhead, returns and shipping, so gross profit is not net operating profit."
+  ],
+  "files": [
+    {
+      "label": "Fictional retail CSV",
+      "path": "retail_sales.csv"
+    },
+    {
+      "label": "Python analysis",
+      "path": "analysis.py"
+    },
+    {
+      "label": "Colab notebook",
+      "path": "retail_analysis.ipynb"
+    },
+    {
+      "label": "Project documentation",
+      "path": "README.md"
+    }
+  ]
+}

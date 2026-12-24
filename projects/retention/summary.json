@@ -1,0 +1,141 @@
+{
+  "id": "retention",
+  "title": "Subscription Customer Retention",
+  "subtitle": "Cohort and engagement analysis",
+  "domain": "Customer analytics",
+  "tools": [
+    "Python",
+    "CSV",
+    "Cohort analysis"
+  ],
+  "source": "Synthetic demonstration data only: 1,200 fictional subscriptions, seeded generator, January–June 2026. No real customer data.",
+  "question": "Which subscription cohorts and customer segments exhibit the highest 90-day churn, and where should retention experiments be prioritized?",
+  "metrics": [
+    {
+      "label": "Eligible subscribers",
+      "value": "1,200",
+      "detail": "All observed for at least 90 days"
+    },
+    {
+      "label": "90-day retention",
+      "value": "80.6%",
+      "detail": "967 of 1,200 remained subscribed at day 90"
+    },
+    {
+      "label": "90-day churn",
+      "value": "19.4%",
+      "detail": "233 cancellations within 90 days"
+    },
+    {
+      "label": "Engagement churn gap",
+      "value": "28.4 pp",
+      "detail": "Low minus high first-30-day engagement"
+    }
+  ],
+  "charts": [
+    {
+      "title": "90-day retention by signup cohort",
+      "unit": "%",
+      "labels": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06"
+      ],
+      "values": [
+        80.5,
+        82.0,
+        78.5,
+        81.0,
+        80.0,
+        81.5
+      ],
+      "type": "line"
+    },
+    {
+      "title": "90-day churn by first-30-day engagement",
+      "unit": "%",
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "values": [
+        37.2,
+        17.2,
+        8.8
+      ],
+      "type": "bar"
+    },
+    {
+      "title": "90-day churn by subscription plan",
+      "unit": "%",
+      "labels": [
+        "Basic",
+        "Plus",
+        "Premium"
+      ],
+      "values": [
+        21.3,
+        17.2,
+        18.8
+      ],
+      "type": "bar"
+    },
+    {
+      "title": "90-day churn by acquisition channel",
+      "unit": "%",
+      "labels": [
+        "Organic",
+        "Paid ads",
+        "Referral"
+      ],
+      "values": [
+        18.7,
+        21.2,
+        18.0
+      ],
+      "type": "bar"
+    }
+  ],
+  "findings": [
+    "Low-engagement customers recorded 37.2% 90-day churn (110/296) versus 8.8% (34/388) for high engagement, a 28.4 percentage-point gap.",
+    "Paid ads had 21.2% churn (91/430) versus 18.0% (51/284) for Referral.",
+    "Signup cohort retention ranged from 78.5% in 2026-03 to 82.0% in 2026-02; each cohort contains 200 eligible subscriptions."
+  ],
+  "recommendations": [
+    "Test an onboarding reminder or guided setup for customers with 0–3 sessions in their first 30 days. Compare randomized groups on 90-day retention and opt-out rates.",
+    "Investigate onboarding quality and acquisition mix for Paid ads before changing channel budgets. This simulated association is not evidence of a causal marketing effect.",
+    "Track 90-day retention cohorts monthly with fixed follow-up windows. Review segment sample sizes and confidence intervals before interpreting changes."
+  ],
+  "method": [
+    "Generate a fixed-seed synthetic subscription history and validate unique IDs, cohort eligibility, engagement band, and date ordering.",
+    "Use signup date + 90 days as the evaluation endpoint. Restrict the denominator to customers with at least 90 days of observation; count cancellations through day 90 inclusively.",
+    "Group customers by signup month, first-30-day engagement, plan, and acquisition channel; derive cancellation counts, cohort retention and segment churn rates.",
+    "Cross-check every grouped total against global counts. Patterns are intentionally simulated; no causal or population-level claims can be made."
+  ],
+  "files": [
+    {
+      "label": "Download synthetic dataset",
+      "path": "subscriptions.csv"
+    },
+    {
+      "label": "Python analysis",
+      "path": "analysis.py"
+    },
+    {
+      "label": "Colab notebook",
+      "path": "analysis.ipynb"
+    },
+    {
+      "label": "Project documentation",
+      "path": "README.md"
+    },
+    {
+      "label": "Validation tests",
+      "path": "test_analysis.py"
+    }
+  ]
+}

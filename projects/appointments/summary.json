@@ -1,0 +1,137 @@
+{
+  "id": "appointments",
+  "title": "Missed appointments & clinic capacity",
+  "subtitle": "An appointment-booking operations case study",
+  "domain": "Healthcare operations",
+  "tools": [
+    "Python",
+    "CSV",
+    "Descriptive analytics",
+    "Data quality"
+  ],
+  "source": "Fully synthetic dataset: 1,800 fictional appointment slots, Jan–Jun 2026 (seed 20261224). No real clinic or patient records.",
+  "question": "Which booking lead times and reminder groups show higher missed-appointment rates in this simulated clinic?",
+  "metrics": [
+    {
+      "label": "Booked slots",
+      "value": "1,800",
+      "detail": "Includes cancelled bookings"
+    },
+    {
+      "label": "Attended",
+      "value": "1,388",
+      "detail": "82.6% of non-cancelled slots"
+    },
+    {
+      "label": "No-show rate",
+      "value": "17.4%",
+      "detail": "292 missed / 1,680 non-cancelled slots"
+    },
+    {
+      "label": "Cancellations",
+      "value": "120",
+      "detail": "6.7% of all booked slots"
+    },
+    {
+      "label": "Reminder coverage",
+      "value": "78.1%",
+      "detail": "1,405 bookings marked sent"
+    }
+  ],
+  "charts": [
+    {
+      "title": "No-show rate by booking lead time",
+      "unit": "%",
+      "labels": [
+        "0–2 days",
+        "3–7 days",
+        "8–14 days",
+        "15+ days"
+      ],
+      "values": [
+        10.5,
+        12.2,
+        22.1,
+        27.5
+      ],
+      "type": "bar"
+    },
+    {
+      "title": "Monthly no-show rate",
+      "unit": "%",
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ],
+      "values": [
+        19.2,
+        19.5,
+        17.7,
+        12.8,
+        15.6,
+        19.4
+      ],
+      "type": "line"
+    },
+    {
+      "title": "No-show rate by reminder status",
+      "unit": "%",
+      "labels": [
+        "Reminder sent",
+        "No reminder"
+      ],
+      "values": [
+        15.0,
+        25.7
+      ],
+      "type": "bar"
+    }
+  ],
+  "findings": [
+    "The 15+ days lead-time group had the highest no-show rate (27.5%, 89/324), compared with 10.5% (32/305) for 0–2 days.",
+    "Bookings without a reminder had a 25.7% no-show rate (95/369), compared with 15.0% (197/1311) when a reminder was sent. This is an association in simulated data, not evidence that reminders prevent no-shows.",
+    "292 of 1,680 non-cancelled bookings were missed. 120 cancellations were tracked separately rather than included in the no-show denominator."
+  ],
+  "recommendations": [
+    "In a real evaluation, examine longer-lead bookings for opportunities to improve booking confirmation and rescheduling.",
+    "Investigate gaps in reminder coverage and run a controlled test before attributing attendance improvements to reminders.",
+    "Monitor no-show and cancellation rates separately, with group sample sizes shown alongside rates."
+  ],
+  "method": [
+    "Generate fictional data with a fixed seed; no patient data or medical predictions.",
+    "Validate unique IDs, complete fields, dates, lead times and outcome categories.",
+    "Calculate no-show rates only among attended and missed appointments; cancelled appointments have a separate denominator.",
+    "Group rates by lead time, month and reminder status, and compare with descriptive counts.",
+    "Limitations: relationships are built into the simulated generator; no adjustment for confounding, statistical inference, clinical decision or real-world conclusion is justified."
+  ],
+  "files": [
+    {
+      "label": "Synthetic booking dataset (CSV)",
+      "path": "appointments.csv"
+    },
+    {
+      "label": "Reproducible Python analysis",
+      "path": "analysis.py"
+    },
+    {
+      "label": "Google Colab notebook",
+      "path": "analysis.ipynb"
+    },
+    {
+      "label": "Project documentation",
+      "path": "README.md"
+    },
+    {
+      "label": "Analysis results (JSON)",
+      "path": "summary.json"
+    },
+    {
+      "label": "Data quality tests",
+      "path": "test_analysis.py"
+    }
+  ]
+}
